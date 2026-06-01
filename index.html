@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-color=1.0">
+    <title>Happy Birthday! 🎉</title>
+    <!-- Library Animasi Pop-Up & Ikon Gratis -->
+    <script src="https://jsdelivr.net"></script>
+    <link rel="stylesheet" href="https://cloudflare.com">
+    
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            background: linear-gradient(to bottom, #1a1c29, #282a36);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Wadah Utama Tombol */
+        .container { z-index: 10; text-align: center; }
+        
+        button {
+            padding: 15px 35px;
+            font-size: 18px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff758c, #ff7eb3);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(255, 117, 140, 0.5);
+            transition: 0.3s ease;
+        }
+        button:hover { transform: scale(1.1); }
+
+        /* Efek Hujan Jatuh (Hati/Bintang) */
+        .drop {
+            position: absolute;
+            top: -20px;
+            color: #ff758c;
+            font-size: 14px;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <button onclick="mulaiUcapan()">Buka Pesan Spesial ✨</button>
+    </div>
+
+    <script>
+        // Fungsi Membuat Efek Hujan Otomatis
+        function buatHujan() {
+            const simbol = ['❤️', '✨', '🌸', '⭐', '🎈'];
+            setInterval(() => {
+                const drop = document.createElement('div');
+                drop.classList.add('drop');
+                drop.innerText = simbol[Math.floor(Math.random() * simbol.length)];
+                drop.style.left = Math.random() * 100 + 'vw';
+                drop.style.animationDuration = Math.random() * 2 + 3 + 's'; // Kecepatan jatuh acak
+                drop.style.opacity = Math.random();
+                drop.style.fontSize = Math.random() * 15 + 10 + 'px';
+                
+                document.body.appendChild(drop);
+                
+                // Hapus elemen setelah jatuh agar web tidak lemot
+                setTimeout(() => { drop.remove(); }, 5000);
+            }, 150);
+        }
+
+        async function mulaiUcapan() {
+            // Putar audio musik latar belakang
+            var audio = new Audio('https://mixkit.co');
+            audio.play();
+
+            // Aktifkan efek hujan tepat saat tombol diklik
+            buatHujan();
+
+            await Swal.fire({ title: 'annyeong! 👋', text: 'anyeong...', icon: 'info', confirmButtonColor: '#ff758c' });
+            await Swal.fire({ title: 'selamat ulang tahun...', text: 'wish u all the best! 🎂', icon: 'success', confirmButtonColor: '#ff758c' });
+            await Swal.fire({ 
+                title: 'Happy Birthday! 🎉', 
+                text: 'Selamat ulang tahun yach,good luck! ❤️',
+                imageUrl: 'https://unsplash.com', 
+                imageWidth: 300,
+                imageHeight: 200,
+                confirmButtonColor: '#ff758c'
+            });
+            Swal.fire({ title: 'Yeay! 🥳', text: 'happy selalu!', icon: 'success', confirmButtonColor: '#ff758c' });
+        }
+    </script>
+</body>
+</html>
